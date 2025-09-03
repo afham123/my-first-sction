@@ -15,5 +15,15 @@ jobs:
     steps:
       - name: First step
         uses: actions/checkout@v3
+      - name: Add env variable
+        run: echo "MY_NAME=Afham Fardeen" >> .env
+      - name: Show env variable
+        run: echo $env:MY_NAME
+      - name: Another way
+        env:
+          MY_FATHER_NAME: "Firoz Ahmad"
+        run: echo $env:MY_FATHER_NAME
       - name: Second step
         run: "Get-ChildItem Env: | Sort-Object Name"
+
+  
