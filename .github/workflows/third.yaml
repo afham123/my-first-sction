@@ -27,10 +27,4 @@ jobs:
     steps:
       - name: fourth-step
         run: echo "This is fourth step"
-  
-  fourth-job:
-    runs-on: ubuntu-latest
-    steps:
-      - name: fourth-step
-        run: echo "This is fourth step"
     needs: [first-job, second-job, third-job]
