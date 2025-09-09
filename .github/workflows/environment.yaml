@@ -1,0 +1,41 @@
+name: environment
+
+env: 
+  GLOBAL_ENV: "This is global env variable"
+  SHARED_ENV: "This is shared env variable"
+  OVERRIDE_ENV: "This is global env variable"
+  ONLY_GLOBAL: "This variable is only in global env"
+
+jobs: 
+  ubuntu-job:
+    runs-on: ubuntu-latest
+    env:
+      SHARED_ENV: "This is shared env variable modified in ubuntu job"
+      OVERRIDE_ENV: "This is ubuntu job env variable"
+      ONLY_UBUNTU: "This variable is only in ubuntu job env"
+    steps:
+      - name: first-step
+        run: |
+          echo "This is first step"
+          echo "GLOBAL_ENV: ${{ env.GLOBAL_ENV }}"
+          echo "SHARED_ENV: ${{ env.SHARED_ENV }}"
+          echo "OVERRIDE_ENV: ${{ env.OVERRIDE_ENV }}"
+          echo "ONLY_GLOBAL: ${{ env.ONLY_GLOBAL }}"
+          echo "ONLY_UBUNTU: ${{ env.ONLY_UBUNTU }}"
+  
+  windows-job:
+    runs-on: windows-latest
+    env:
+      SHARED_ENV: "This is shared env variable modified in windows job"
+      OVERRIDE_ENV: "This is windows job env variable"
+      ONLY_WINDOWS: "This variable is only in windows job env"
+    steps:
+      - name: second-step
+        run: |
+          echo "This is second step"
+          echo "GLOBAL_ENV: ${{ env.GLOBAL_ENV }}"
+          echo "SHARED_ENV: ${{ env.SHARED_ENV }}"
+          echo "OVERRIDE_ENV: ${{ env.OVERRIDE_ENV }}"
+          echo "ONLY_GLOBAL: ${{ env.ONLY_GLOBAL }}"
+          echo "ONLY_WINDOWS: ${{ env.ONLY_WINDOWS }}"
+          echo "Another way to access env variable in windows: $env:GLOBAL_ENV"
