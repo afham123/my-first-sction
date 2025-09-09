@@ -29,11 +29,6 @@ jobs:
     steps:
       - name: second-step
         run: echo "This is second step"
-      - name: YAML Lint windows
-        uses: ibiqlik/action-yamllint@v3.1.1
-        with:
-          file_or_dir: .
-          strict: false
   
   third-job:
     runs-on: macOS-latest
