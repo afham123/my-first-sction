@@ -28,7 +28,6 @@ jobs:
       - name: YAML Lint
         uses: ibiqlik/action-yamllint@v3.1.1
         with:
-          # File(s) or Directory, separate by space if multiple files or folder are specified
           file_or_dir: .
           strict: true
           
