@@ -20,7 +20,7 @@ jobs:
         with:
           java-package: jdk
           java-version: '11'
-          java-architecture: x64
+          architecture: x64
 
   
   second-job:
