@@ -25,11 +25,6 @@ jobs:
         run: echo $env:MY_FATHER_NAME
       - name: Second step
         run: "Get-ChildItem Env: | Sort-Object Name"
-      - name: YAML Lint
-        uses: ibiqlik/action-yamllint@v3.1.1
-        with:
-          file_or_dir: .
-          strict: false
           
 
   

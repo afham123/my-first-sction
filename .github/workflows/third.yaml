@@ -24,7 +24,13 @@ jobs:
   
   fourth-job:
     runs-on: ubuntu-latest
+    needs: [first-job, second-job, third-job]
     steps:
       - name: fourth-step
         run: echo "This is fourth step"
-    needs: [first-job, second-job, third-job]
+      - name: YAML Lint
+        uses: ibiqlik/action-yamllint@v3.1.1
+        with:
+          file_or_dir: .
+          strict: false
+
