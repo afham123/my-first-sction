@@ -1,5 +1,7 @@
 name: environment
 
+on: push
+
 env: 
   GLOBAL_ENV: "This is global env variable"
   SHARED_ENV: "This is shared env variable"
