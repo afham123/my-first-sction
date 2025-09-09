@@ -9,6 +9,19 @@ jobs:
     steps:
       - name: first-step
         run: echo "This is first step"
+      - name: check out tomcat-users.xml
+        uses: actions/checkout@v3
+        with:
+          repository: apache/tomcat
+          ref: main
+          path: /tomcat
+      - name: setup Java
+        uses: actions/setup-java@v3
+        with:
+          java-package: jdk
+          java-version: '11'
+          java-architecture: x64
+
   
   second-job:
     runs-on: windows-latest
