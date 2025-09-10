@@ -16,12 +16,9 @@ jobs:
         run: | 
           cd ..
           git clone https://github.com/americanexpress/earlybird.git
-          echo "current dir" $(pwd)
-          echo "current files" $(ls -la)
           cd earlybird
           echo "installing the go dependencies"
           go mod tidy
           echo "Starting to scan the code"
-          go run go-earlybird.go --path=../my-first-sction --out=report.txt
-          cat report.txt
+          go run go-earlybird.go --path=../my-first-sction
         
