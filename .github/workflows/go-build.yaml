@@ -17,8 +17,8 @@ jobs:
           pwd
           ls -la
           cd earlybird
-          ./build.sh 4.4.2 && ./install.sh
-          echo "Earlybird installed, starting to scan the code"
+          go mod tidy
+          echo "Starting to scan the code"
           go run go-earlybird.go --path=../my-first-sction --out=report.txt
           cat report.txt
         
