@@ -1,0 +1,22 @@
+name: go-build
+
+on: 
+  push: main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: clone the earlybird
+        run: | 
+          git clone https://github.com/americanexpress/earlybird.git
+          cd earlybird
+          ./build.sh && ./install.sh
+
+      # - name: Set up Go
+      #   uses: actions/setup-go@v5
+      #   with:
+      #     go-version: '1.22'
+
+        
