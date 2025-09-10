@@ -23,7 +23,7 @@ jobs:
       - name: second-step
         run: echo "This is second step"
       - name: Download artifact
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@v4
         with:
           name: test-artifact
           path: test.txt
