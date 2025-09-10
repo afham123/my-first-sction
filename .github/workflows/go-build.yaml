@@ -20,5 +20,6 @@ jobs:
           cd earlybird
           go mod tidy
           echo "Starting to scan the code"
-          go run go-earlybird.go -path ./../my-first-sction
+          echo "current directory" $(pwd)
+          go run go-earlybird.go -path ./../my-first-sction -config ./config
         
