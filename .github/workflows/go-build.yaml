@@ -12,9 +12,9 @@ jobs:
     steps:
       - name: clone the earlybird
         run: | 
-          git clone https://github.com/americanexpress/earlybird.git@v4
+          git clone https://github.com/americanexpress/earlybird.git
           cd earlybird
-          ./build.sh && ./install.sh
+          ./build.sh 4.4.2 && ./install.sh
 
       # - name: Set up Go
       #   uses: actions/setup-go@v5
