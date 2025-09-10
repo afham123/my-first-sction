@@ -1,7 +1,9 @@
 name: go-build
 
 on: 
-  push: main
+  push:
+    branches: 
+      - main
 
 jobs:
   build:
