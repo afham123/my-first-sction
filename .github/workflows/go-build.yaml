@@ -12,7 +12,7 @@ jobs:
     steps:
       - name: clone the earlybird
         run: | 
-          git clone https://github.com/americanexpress/earlybird.git
+          git clone https://github.com/americanexpress/earlybird.git@v4
           cd earlybird
           ./build.sh && ./install.sh
 
