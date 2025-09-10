@@ -26,8 +26,8 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: test-artifact
-          path: test.txt
+          path: artifacts/
       - name: List files
         run: ls -la
       - name: Display file content
-        run: cat test.txt
+        run: cat artifacts/test.txt
