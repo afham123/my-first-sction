@@ -10,15 +10,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - uses: actions/checkout@v3
       - name: clone the earlybird
         run: | 
           git clone https://github.com/americanexpress/earlybird.git
           cd earlybird
           ./build.sh 4.4.2 && ./install.sh
-
-      # - name: Set up Go
-      #   uses: actions/setup-go@v5
-      #   with:
-      #     go-version: '1.22'
-
+          go run go-earlybird.go --path=../my-first-sction --out=report.txt
+          cat report.txt
         
