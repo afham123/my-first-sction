@@ -11,7 +11,7 @@ jobs:
       - name: Create a file
         run: echo "My name is Afham Fardeen" > test.txt
       - name: Upload artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: test-artifact
 
