@@ -10,12 +10,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - name: checkout 
+        uses: actions/checkout@v3
       - name: clone the earlybird
         run: | 
           git clone https://github.com/americanexpress/earlybird.git
-          pwd
-          ls -la
+          echo "current dir" $(pwd)
+          echo "current files" $(ls -la)
           cd earlybird
           go mod tidy
           echo "Starting to scan the code"
