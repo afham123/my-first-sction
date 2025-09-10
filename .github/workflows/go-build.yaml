@@ -12,13 +12,13 @@ jobs:
     steps:
       - name: checkout 
         uses: actions/checkout@v3
-      - name: clone the earlybird
+      - name: earlybird scan
         run: | 
           cd ..
           git clone https://github.com/americanexpress/earlybird.git
-          cd earlybird
           echo "installing the go dependencies"
+          cd earlybird
           go mod tidy
           echo "Starting to scan the code"
-          go run go-earlybird.go --path=../my-first-sction
+          go run go-earlybird.go -path=../my-first-sction
         
